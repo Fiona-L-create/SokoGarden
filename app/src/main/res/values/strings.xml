@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">KindiSokoGarden</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="soko_garden">Soko Garden</string>
+</resources>
