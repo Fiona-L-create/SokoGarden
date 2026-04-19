@@ -3,10 +3,12 @@ package com.example.kindisokogarden
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ProgressBar
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,5 +33,21 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent1)
         }
 
+        //Find Views
+        val progressBar=findViewById<ProgressBar>(R.id.progressbar)
+        val recyclerview=findViewById<RecyclerView>(R.id.recyclerview)
+            val url = "https://fiona.alwaysdata.net/api/get_product_details"
+
+        //create helper object from api helper class
+        val helper= ApiHelper(applicationContext)
+        //access loadProducts function using the helper object
+        helper.loadProducts(url,recyclerview,progressBar)
+
+        //find the About button by use of its ID and have the intent
+        val aboutButton=findViewById<Button>(R.id.aboutBtn)
+        aboutButton.setOnClickListener {
+            val intent2 = Intent(applicationContext, About::class.java)
+            startActivity(intent2)
+        }
     }
 }
